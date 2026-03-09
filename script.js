@@ -17,6 +17,7 @@ function addTodoToDOM(todo) {
     li.innerHTML = `
         <span class="${todo.completed ? 'completed' : ''}">${todo.task}</span>
         <button onclick="deleteTodo(${todo.id})">Delete</button>
+        <button onclick="completeTodo(${todo.id}, ${todo.completed})">Complete</button>
     `;
     todoList.appendChild(li);
 }
@@ -44,6 +45,21 @@ async function deleteTodo(id) {
     await fetch(`${apiURL}/${id}`, {
         method: 'DELETE',
     });
+    fetchTodos(); // Refresh the list
+}
+
+async function completeTodo(idVar, completedVar){
+
+    update = {completed: completedVar ? false: true}
+
+    await fetch(`${apiURL}/${idVar}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(update),
+    });
+        
     fetchTodos(); // Refresh the list
 }
 
